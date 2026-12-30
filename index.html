@@ -13,6 +13,7 @@ html,body{height:100%;overflow:hidden;background:#1a2342;color:var(--ink);font-f
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible{outline:7px solid #4aa3ff;outline-offset:5px}
 img{display:block;pointer-events:none;user-select:none}
+body{position:fixed;inset:0;margin:0}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden}
 #view,.bg,.bg>svg{position:absolute;inset:0;width:1920px;height:1080px}
 .heavy,h1,h2,.ribbon,.main,.alt,.opt,.tag{font-weight:900}
@@ -407,7 +408,7 @@ addEventListener("keydown",e=>{idle=0;if(e.repeat||e.ctrlKey||e.altKey||e.metaKe
  else if(k==="escape")home();else if(k==="r")swap();else if(k==="f")full();});
 addEventListener("pointerdown",()=>idle=0);addEventListener("pointermove",()=>idle=0);
 setInterval(()=>{if(game&&++idle>=IDLE_SECONDS){idle=0;home()}},1000);
-function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);$("#stage").style.transform=`scale(${s}) translate(-50%,-50%)`}
+function fit(){const s=Math.min(document.documentElement.clientWidth/1920,document.documentElement.clientHeight/1080);$("#stage").style.transform=`scale(${s}) translate(-50%,-50%)`}
 addEventListener("resize",fit);fit();home();
 </script>
 </body>
